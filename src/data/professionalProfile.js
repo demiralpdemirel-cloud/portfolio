@@ -1,13 +1,18 @@
 import { bilingual } from '../i18n/translations.js'
 import { siteConfig } from './siteConfig.js'
 
-export const CURRENT_COMPANY = 'GeniusPark VFX'
+export const CURRENT_COMPANY = 'Digiflame Productions'
 
 export const professionalProfile = {
   currentCompany: {
     name: CURRENT_COMPANY,
+    url: 'http://www.digiflame.com/',
+    period: { en: '24 NOV 2026 — PRESENT', tr: '24 KASIM 2026 — GÜNÜMÜZ' },
+  },
+  previousCompany: {
+    name: 'GeniusPark VFX',
     url: 'https://www.geniuspark.com.tr/',
-    period: '2023 — TODAY',
+    period: { en: '2023 — 23 NOV 2026', tr: '2023 — 23 KASIM 2026' },
   },
   instagram: siteConfig.instagram,
   professionalLinks: [
