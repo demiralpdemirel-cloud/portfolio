@@ -12,7 +12,10 @@ test('scroll architecture is centrally owned, reversible, responsive and reduced
 test('delivery mapping preserves canonical data and avoids alternative retired hosts',()=>{
   assert.equal(webVideoSource('media/projects/xpomatch/xpomatch-v02-faststart.mp4'),'media/projects/xpomatch/xpomatch-v02-faststart.mp4')
   for(const entry of catalog){for(const video of [entry.detail.video,entry.detail.breakdownVideo].filter(Boolean)) assert.doesNotMatch(webVideoSource(video.src),/portfolio-motion|portfolio-universe/)}
-  assert.match(webVideoSource(catalog.find(entry=>entry.id==='project-001').detail.video.src),/portfolio\/media\/web\/evga/)
+  const proxy=webVideoSource(catalog.find(entry=>entry.id==='project-001').detail.video.src)
+  assert.equal(proxy,'media/web/evga-rtx-3090-web.mp4')
+  assert.equal(new URL(proxy,'https://demiralpdemirel.com/').pathname,'/media/web/evga-rtx-3090-web.mp4')
+  assert.equal(new URL(proxy,'https://demiralpdemirel-cloud.github.io/portfolio/').pathname,'/portfolio/media/web/evga-rtx-3090-web.mp4')
 })
 test('tool interactions use verified tool names and illustrative workflows, stopped offscreen',()=>{
   const source=readFileSync(new URL('../src/components/ToolStudy.jsx',import.meta.url),'utf8')

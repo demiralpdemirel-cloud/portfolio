@@ -28,5 +28,5 @@ const omitReleaseOnlyVideos = {
 
 export default defineConfig({
   plugins: [react(), omitReleaseOnlyVideos],
-  base: '/portfolio/',
+  base: './',
 })

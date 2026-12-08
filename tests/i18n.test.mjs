@@ -87,7 +87,7 @@ test('ASELSAN keeps user credit, commercial metadata and release-only source', (
   assert.match(modal, /'RELEASE DATE \/ TURKEY': production.releaseStart/)
   const delivery=readFileSync(new URL('../src/data/webMedia.js',import.meta.url),'utf8')
   assert.doesNotMatch(delivery,/return 'media\/productions\/aselsan\/aselsan.mp4'/)
-  assert.match(readFileSync(new URL('../vite.config.js',import.meta.url),'utf8'),/base:\s*'\/portfolio\/'/)
+  assert.match(readFileSync(new URL('../vite.config.js',import.meta.url),'utf8'),/base:\s*'\.\/'/)
 })
 
 test('project names, asset paths, IDs and industry terms are preserved', () => {
