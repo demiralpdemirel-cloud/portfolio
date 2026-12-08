@@ -202,6 +202,16 @@ export default function App() {
                 <strong>{professionalProfile.currentCompany.name}</strong> ↗
               </a>
               <p>{t(professionalProfile.currentCompany.period)}</p>
+              <br />
+              <span>{t({ en: 'PREVIOUS STUDIO', tr: 'ÖNCEKİ STÜDYO' })}</span>
+              <a
+                href={professionalProfile.previousCompany.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <strong>{professionalProfile.previousCompany.name}</strong> ↗
+              </a>
+              <p>{t(professionalProfile.previousCompany.period)}</p>
             </article>
             {professionalProfile.professionalLinks.map((link) => (
               <article className="profile-panel" key={link.id}>
